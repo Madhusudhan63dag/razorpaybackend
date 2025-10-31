@@ -65,13 +65,13 @@ const transporter = nodemailer.createTransport({
 
 // Email Sending Route
 app.post("/send-email", async (req, res) => {
-  const { to, subject, message } = req.body;
+  const { website, to, subject, message } = req.body;
 
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to,
     subject,
-    text: message,
+    text: `Website: ${website}\nMessage: ${message}`,
   };
 
   try {
